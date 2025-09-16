@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>UGYM-KONECT — Registration</title>
+<style>
+:root{--bg:#f6f8fb; --card:#fff; --accent:#0ea5a0; --muted:#64748b; --shadow:0 10px 30px rgba(12,18,30,0.06);}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:#0f1724;background:var(--bg);}
+.wrap{max-width:980px;margin:36px auto;padding:22px;background:var(--card);border-radius:14px;box-shadow:var(--shadow);}
+h1{margin:0 0 6px;font-size:22px;}
+.lead{color:var(--muted);margin:0 0 18px;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+label{font-size:13px;color:#334155;margin-bottom:6px;display:block;}
+input[type=text],input[type=email],input[type=tel],input[type=password],select,textarea,input[type=number]{width:100%;padding:10px;border-radius:10px;border:1px solid #e6edf3;}
+textarea{min-height:100px;}
+.full{grid-column:1/-1;}
+.btn-row{display:flex;gap:8px;justify-content:space-between;margin-top:16px;}
+button{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-secondary{background:#eef2f2;color:#0f1724;}
+.hidden{display:none;}
+.note{font-size:13px;color:var(--muted);}
+.product{border:1px dashed #e6edf3;padding:12px;border-radius:10px;margin-bottom:12px;background:#fbfeff;}
+.product .product-grid{display:grid;grid-template-columns:1fr 280px;gap:12px;}
+.img-thumb{width:84px;height:64px;border-radius:8px;overflow:hidden;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;}
+.img-thumb img{width:100%;height:100%;object-fit:cover;}
+.bold-title{font-weight:bold;margin-bottom:4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>UGYM-KONECT — Register</h1>
+  <p class="lead">Register gyms, trainers, services or product sellers. Upload images and provide product/service details. Commission: <strong>15%</strong>.</p>
+
+  <div class="steps" style="display:flex;gap:10px;margin-bottom:18px">
+    <div class="step active" id="step1">Account</div>
+    <div class="step" id="step2">Uploads</div>
+    <div class="step" id="step3">Terms & Conditions</div>
+    <div class="step" id="step4">Preview</div>
+  </div>
+
+  <form id="regForm">
+    <!-- Step 1: Account Info -->
+    <section data-step="1">
+      <div class="grid">
+        <div>
+          <label>Register as *</label>
+          <select id="category" required>
+            <option value="">Choose category</option>
+            <option value="gym">Gym / Fitness Center</option>
+            <option value="trainer">Trainer / Coach</option>
+            <option value="service">Health / Wellness Service</option>
+            <option value="product">Product Seller</option>
+          </select>
+        </div>
+        <div>
+          <label>Business / Display Name *</label>
+          <input id="businessName" type="text" placeholder="Pulse Fitness" required>
+        </div>
+        <div>
+          <label>Contact Person *</label>
+          <input id="contactName" type="text" placeholder="Full name" required>
+        </div>
+        <div>
+          <label>Email (login) *</label>
+          <input id="email" type="email" placeholder="you@business.com" required>
+        </div>
+        <div>
+          <label>Phone *</label>
+          <input id="phone" type="tel" placeholder="+27 82 000 0000" required>
+        </div>
+        <div>
+          <label>Password *</label>
+          <input id="password" type="password" placeholder="Choose a strong password" required>
+        </div>
+        <div class="full">
+          <label>Address / Location *</label>
+          <input id="address" type="text" placeholder="Start typing address" required>
+        </div>
+        <div class="full">
+          <label>Website / Social (optional)</label>
+          <input id="website" type="text" placeholder="Website URL">
+          <input id="facebook" type="text" placeholder="Facebook Page URL">
+          <input id="instagram" type="text" placeholder="Instagram Page URL">
+          <input id="twitter" type="text" placeholder="Twitter Profile URL">
+          <input id="linkedin" type="text" placeholder="LinkedIn Page URL">
+        </div>
+      </div>
+      <div class="btn-row">
+        <div></div>
+        <button type="button" class="btn-primary" id="toStep2">Next →</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Uploads & Details -->
+    <section data-step="2" class="hidden">
+      <div id="productsList"></div>
+      <button type="button" class="btn-secondary" id="addProduct">+ Add Product / Service</button>
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="backStep1">← Back</button>
+        <button type="button" class="btn-primary" id="toStep3">Next →</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Terms & Conditions -->
+    <section data-step="3" class="hidden">
+      <h3>Terms & Conditions</h3>
+      <p class="note">We require 15% commission on each product sale. For monthly subscription services, 15% will be charged per month for every client received through our platform. By proceeding, you agree to these terms. <a href="terms.html" target="_blank">Read full terms & conditions</a>.</p>
+      <div style="margin-top:12px;">
+        <label><input type="checkbox" id="agreeTerms" required> I have read and agree to the Terms & Conditions</label>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="backStep2">← Back</button>
+        <button type="button" class="btn-primary" id="toStep4">Next →</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Preview -->
+    <section data-step="4" class="hidden">
+      <h3>Preview & Confirm</h3>
+      <div id="previewArea" style="margin-top:12px; border:1px solid #e6edf3; padding:12px; border-radius:10px;"></div>
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="backStep3">← Back</button>
+        <button type="submit" class="btn-primary">Submit Registration</button>
+      </div>
+    </section>
+  </form>
+  <div id="msg" class="note hidden" style="margin-top:12px"></div>
+</div>
+
+<script>
+const form = document.getElementById('regForm');
+const stepsEls = [document.getElementById('step1'), document.getElementById('step2'), document.getElementById('step3'), document.getElementById('step4')];
+const sections = Array.from(form.querySelectorAll('[data-step]'));
+let currentStep = 0;
+
+function showStep(index){
+  sections.forEach((s,i)=> s.classList.toggle('hidden', i!==index));
+  stepsEls.forEach((st,i)=> st.classList.toggle('active', i===index));
+  currentStep = index;
+}
+
+function validateStep(step){
+  const inputs = sections[step].querySelectorAll('input, select');
+  for(const input of inputs){
+    if(input.hasAttribute('required') && !input.value){
+      input.focus();
+      return false;
+    }
+  }
+  return true;
+}
+
+showStep(0);
+
+// Navigation
+document.getElementById('toStep2').addEventListener('click', ()=> {
+  if(validateStep(0)) showStep(1);
+});
+
+document.getElementById('toStep3').addEventListener('click', ()=> {
+  if(validateStep(1)) showStep(2);
+});
+
+document.getElementById('toStep4').addEventListener('click', ()=> {
+  const agree = document.getElementById('agreeTerms');
+  if(!agree.checked){
+    alert('You must agree to the Terms & Conditions to proceed.');
+    return;
+  }
+  // Prepare preview
+  const preview = document.getElementById('previewArea');
+  const products = Array.from(document.querySelectorAll('.product')).map((p,i)=> {
+    const name = p.querySelector('.productName').value || `Product/Service ${i+1}`;
+    const price = p.querySelector('.productPrice').value || '0.00';
+    const desc = p.querySelector('.productDesc').value;
+    const imgs = Array.from(p.querySelector('.productImage').files).map(f=> f.name);
+    const imgBlocks = imgs.map(img=> `<div class=\"img-thumb\"><img src=\"#\" alt=\"${img}\"></div>`).join('');
+    return `<div><div class='bold-title'>Product/Service ${i+1}</div>Name: ${name}<br>Price: R${price}<br>Description: ${desc}<br>Images: ${imgBlocks}</div><hr>`;
+  }).join('');
+
+  preview.innerHTML = `<strong>Category:</strong> ${document.getElementById('category').value}<br>
+  <strong>Business:</strong> ${document.getElementById('businessName').value}<br>
+  <strong>Contact:</strong> ${document.getElementById('contactName').value}, ${document.getElementById('phone').value}, ${document.getElementById('email').value}<br>
+  <strong>Address:</strong> ${document.getElementById('address').value}<br>
+  <strong>Website/Social:</strong> ${document.getElementById('website').value}, ${document.getElementById('facebook').value}, ${document.getElementById('instagram').value}, ${document.getElementById('twitter').value}, ${document.getElementById('linkedin').value}<br><br>
+  <strong>Products/Services:</strong><br>${products}`;
+
+  showStep(3);
+});
+
+document.getElementById('backStep1').addEventListener('click', ()=> showStep(0));
+document.getElementById('backStep2').addEventListener('click', ()=> showStep(1));
+document.getElementById('backStep3').addEventListener('click', ()=> showStep(2));
+
+// Product/service dynamic UI
+let productCounter = 0;
+const productsList = document.getElementById('productsList');
+function addProductBox(){
+  productCounter++;
+  const div = document.createElement('div');
+  div.className = 'product';
+  div.innerHTML = `
+    <div class="grid">
+      <div class="full bold-title">Product/Service ${productCounter}</div>
+      <div class="full">
+        <label>Name *</label>
+        <input type="text" class="productName" placeholder="Product/Service ${productCounter}" required>
+      </div>
+      <div>
+        <label>Price (R)</label>
+        <input type="number" class="productPrice" step="0.01" value="0.00">
+      </div>
+      <div class="full">
+        <label>Description</label>
+        <textarea class="productDesc"></textarea>
+      </div>
+      <div class="full">
+        <label>Upload Images (multiple allowed)</label>
+        <input type="file" class="productImage" accept="image/*" multiple>
+      </div>
+    </div>
+  `;
+  productsList.appendChild(div);
+}
+document.getElementById('addProduct').addEventListener('click', addProductBox);
+</script>
+</body>
+</html>
